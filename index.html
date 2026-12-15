@@ -91,7 +91,7 @@
       </div>
     </div>
 
-    <!-- 預設隱藏的「部位動作要領與評核準則」彈出知識卡（電腦、iPad、手機皆可點擊開關，特大字體＋預留圖片區） -->
+    <!-- 預設隱藏的「部位動作要領與評核準則」彈出知識卡（電腦、iPad、手機皆可點擊開關，特大字體＋示範圖片區） -->
     <div id="knowledge-drawer" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 pointer-events-auto">
       <div class="bg-white rounded-3xl p-5 sm:p-7 border-4 border-sky-500 shadow-2xl text-slate-800 w-full max-w-3xl max-h-[90vh] overflow-y-auto">
         <!-- 知識卡頂部標題與關閉按鈕 -->
@@ -113,15 +113,15 @@
           <button data-part="core" class="part-tab ctrl-btn py-3 px-3 rounded-2xl bg-slate-100 text-slate-700 hover:bg-slate-200">4. 腹部收緊</button>
         </div>
 
-        <!-- 部位詳細說明與預留動作示範圖片區 -->
+        <!-- 部位詳細說明與動作示範圖片區 -->
         <div id="part-detail-box" class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 sm:p-6 space-y-4">
           <div id="part-title" class="text-xl sm:text-2xl font-black text-slate-900">1. 準備動作（完成 3 項要點）</div>
 
-          <!-- 動作示範圖片展示框：對應上傳至 GitHub 同一層目錄的 prep.png, leg.png, toes.png, core.png -->
+          <!-- 動作示範圖片展示框：精準對應 GitHub 同一層目錄的 prep.png.JPG, legs.png.JPG, toes.png.JPG, core.png.JPG -->
           <div class="w-full rounded-2xl overflow-hidden border-2 border-dashed border-sky-300 bg-white flex flex-col items-center justify-center p-2">
             <img
               id="part-image"
-              src="prep.png"
+              src="prep.png.JPG"
               alt="1. 準備動作示範圖片"
               class="w-full max-h-64 sm:max-h-72 object-contain rounded-xl"
               onerror="handleImageFallback(this)"
@@ -129,7 +129,7 @@
             <div id="part-image-fallback" class="hidden w-full h-44 sm:h-52 rounded-xl bg-sky-50 flex-col items-center justify-center text-center p-4 text-sky-800">
               <i class="fa-regular fa-image text-4xl mb-2 text-sky-500"></i>
               <p class="text-base sm:text-lg font-black">動作示範圖片預留區</p>
-              <p id="part-image-path-hint" class="text-sm sm:text-base font-bold text-slate-500 mt-1">請確認 GitHub 同一層目錄已上傳：prep.png</p>
+              <p id="part-image-path-hint" class="text-sm sm:text-base font-bold text-slate-500 mt-1">請確認 GitHub 同一層目錄已上傳：prep.png.JPG</p>
             </div>
           </div>
 
@@ -258,40 +258,40 @@
 
     /**
      * ============================================================================
-     * 2. 教學知識庫與核心模擬狀態（對應 GitHub 同一層目錄的四張示範圖片）
+     * 2. 教學知識庫與核心模擬狀態（精準對應 GitHub 同一層目錄的四張示範圖片）
      * ============================================================================
      */
     const PART_KNOWLEDGE = {
       prep: {
         title: '1. 準備動作（完成 3 項要點）',
-        image: 'prep.png',
+        image: 'prep.png.JPG',
         desc: '① 坐在墊子上，身體面向前方；② 雙手放在身體兩側並撐地，穩定支撐骨盆重心；③ 身體保持平衡，無明顯左右搖晃或後倒。',
         tip: '✔ 評核重點：手掌穩貼墊面兩側，肩膀下沉不聳肩。'
       },
       legs: {
         title: '2. 雙腿伸直（膝部不彎曲）',
-        image: 'leg.png',
+        image: 'legs.png.JPG',
         desc: '雙腿併攏向上抬起離開體操墊，大腿前側股四頭肌收緊，確保左右膝關節完全伸直、不出現屈膝代償。',
         tip: '✔ 評核重點：膝蓋窩完全打開，雙腿呈筆直直線。'
       },
       toes: {
         title: '3. 腳尖繃直（向前方伸展）',
-        image: 'toes.png',
+        image: 'toes.png.JPG',
         desc: '雙腳踝關節穩定下壓（約 20°），腳背與小腿連成流暢直線，腳尖穩定向前方伸展，不可勾腳尖。',
         tip: '✔ 評核重點：腳尖下壓繃直，與小腿延展成優美線條。'
       },
       core: {
         title: '4. 腹部收緊（背部延直無搖晃）',
-        image: 'core.png',
+        image: 'core.png.JPG',
         desc: '腹部核心肌群穩定收緊，三節脊椎保持筆直延展，軀幹後傾角度適中，沒有明顯後仰、寒背圓肩或左右搖晃。',
         tip: '✔ 評核重點：收腹挺胸，上身與雙腿形成穩固的 V 字平衡。'
       }
     };
 
-    // 圖片自動副檔名容錯（若上傳到 GitHub 的實際副檔名為 .jpg / .jpeg / .PNG 亦會自動嘗試載入）
+    // 圖片自動副檔名容錯（若無法載入亦會自動嘗試 .jpg / .png / .PNG 並顯示提示框）
     function handleImageFallback(imgEl) {
       const currentSrc = imgEl.getAttribute('src') || '';
-      const baseName = currentSrc.replace(/\.(png|jpg|jpeg|PNG|JPG|JPEG)$/, '');
+      const baseName = currentSrc.replace(/(\.png)?\.(png|jpg|jpeg|PNG|JPG|JPEG)$/, '');
       const triedStage = Number(imgEl.dataset.retryStage || 0);
 
       if (triedStage === 0) {
@@ -299,10 +299,10 @@
         imgEl.src = `${baseName}.jpg`;
       } else if (triedStage === 1) {
         imgEl.dataset.retryStage = '2';
-        imgEl.src = `${baseName}.PNG`;
+        imgEl.src = `${baseName}.png`;
       } else if (triedStage === 2) {
         imgEl.dataset.retryStage = '3';
-        imgEl.src = `${baseName}.JPG`;
+        imgEl.src = `${baseName}.PNG`;
       } else {
         imgEl.style.display = 'none';
         document.getElementById('part-image-fallback').style.display = 'flex';
